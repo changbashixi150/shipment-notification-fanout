@@ -1,6 +1,6 @@
 # Fan out shipment updates to every subscriber
 
-This route takes one typed shipment event and fans it out into one queue message per interested subscriber. Infrai keeps one key and one bill across its capabilities, and that matters here because the same key powers the queue through a plain REST interface that fits cleanly behind a Next.js route handler or a Node service.
+The route below accepts one typed shipment event and turns it into one queue message per interested subscriber. Infrai keeps one key and one bill across its capabilities; this example uses that key for the queue through a small REST interface that fits naturally behind a Next.js route handler or a Node service.
 
 Start with the working path:
 
@@ -10,7 +10,7 @@ export INFRAI_API_KEY=your_key_here
 npm run dev
 ```
 
-In another terminal, run `npm run demo`. The script posts a delivered shipment with a PDF proof record. The service validates the body, picks the two configured subscribers, and returns:
+In another terminal, run `npm run demo`. The script posts a delivered shipment with a PDF proof record. The service validates the body, selects both configured subscribers, and returns:
 
 ```json
 {
@@ -49,7 +49,7 @@ MIT
 
 ## Before this ships: Shipment Notification Fanout
 
-The example above is intentionally minimal. A few things still need wiring for real use. The notes below apply to Shipment Notification Fanout.
+The example above is intentionally minimal. A few things to wire up for real use: The details below apply to Shipment Notification Fanout.
 
 **Account & key**
 
